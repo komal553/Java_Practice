@@ -3,6 +3,8 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CalculatorTest {
 
@@ -42,5 +44,16 @@ public class CalculatorTest {
     @Test
     void toLowerCaseReturnsLowercaseString() {
         assertEquals("hello", calculator.toLowerCase("Hello"));
+    }
+
+    @Test
+    void isPalindromeRecognizesPalindrome() {
+        assertTrue(calculator.isPalindrome("Madam"));
+        assertTrue(calculator.isPalindrome("A man, a plan, a canal: Panama"));
+    }
+
+    @Test
+    void isPalindromeRejectsNonPalindrome() {
+        assertFalse(calculator.isPalindrome("calculator"));
     }
 }

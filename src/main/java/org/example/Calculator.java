@@ -33,4 +33,23 @@ public class Calculator {
     public String toLowerCase(String value) {
         return value.toLowerCase();
     }
+//palindrome
+    public boolean isPalindrome(String value) {
+        if (value == null) {
+            return false;
+        }
+
+        String normalized = value.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+        int left = 0;
+        int right = normalized.length() - 1;
+
+        while (left < right) {
+            if (normalized.charAt(left) != normalized.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
 }
