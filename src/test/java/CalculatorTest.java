@@ -57,3 +57,4 @@ public class CalculatorTest {
         assertFalse(calculator.isPalindrome("calculator"));
     }
 }
+git remote -v
